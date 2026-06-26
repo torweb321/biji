@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Chen — Web Developer & Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="site-wrapper">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="/" class="logo">Alex Chen</a>
+        <ul class="nav-links">
+          <li><a href="/" class="active">Home</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#" id="journal-link">Journal</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Hi, I'm Alex.</h1>
+        <p class="subtitle">I build things for the web. I write about code, design, and the craft of software.</p>
+        <div class="hero-cta">
+          <a href="#blog" class="btn btn-primary">Read the Blog</a>
+          <a href="#about" class="btn btn-secondary">About Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section">
+      <div class="container">
+        <h2 class="section-title">Latest Posts</h2>
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="card-category">Performance</div>
+            <h3>Why We Switched to Bun for Our CI Pipeline</h3>
+            <p>How dropping Node.js for Bun cut our CI times by 60% and simplified our toolchain.</p>
+            <div class="card-meta">May 12, 2026 · 8 min read</div>
+          </article>
+          <article class="blog-card">
+            <div class="card-category">CSS</div>
+            <h3>Modern CSS Layouts You Should Know in 2026</h3>
+            <p>From subgrid to anchor positioning — a tour of CSS features that actually change how we build.</p>
+            <div class="card-meta">April 28, 2026 · 12 min read</div>
+          </article>
+          <article class="blog-card">
+            <div class="card-category">Architecture</div>
+            <h3>Building a Serverless Note-Taking App on Cloudflare</h3>
+            <p>A deep dive into using Pages Functions, D1, and KV to build a fully serverless application.</p>
+            <div class="card-meta">April 10, 2026 · 15 min read</div>
+          </article>
+          <article class="blog-card">
+            <div class="card-category">DevOps</div>
+            <h3>My Terminal Setup for 2026</h3>
+            <p>Fish shell, tmux, and a carefully curated set of CLI tools I use every day.</p>
+            <div class="card-meta">March 22, 2026 · 6 min read</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>I'm a full-stack developer based in San Francisco. I've been building web applications for over a decade, working everywhere from early-stage startups to large-scale platforms.</p>
+            <p>I'm passionate about performance, developer experience, and clean architecture. When I'm not coding, I'm probably reading, hiking, or experimenting with new tools.</p>
+            <p>I also keep a personal <strong>journal</strong> — a private space where I collect thoughts, ideas, and things I'm learning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="contact-subtitle">Have a question or want to work together? Drop me a line.</p>
+        <form class="contact-form" onsubmit="return false;">
+          <input type="text" placeholder="Your name" disabled>
+          <input type="email" placeholder="Your email" disabled>
+          <textarea placeholder="Your message" disabled></textarea>
+          <button type="submit" class="btn btn-primary" disabled>Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Alex Chen. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Password Modal -->
+  <div id="password-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2>Journal Access</h2>
+      <p>This is a private space. Enter the passcode to continue.</p>
+      <div class="password-form">
+        <input type="password" id="password-input" placeholder="Passcode" autocomplete="off">
+        <button id="password-submit" class="btn btn-primary">Unlock</button>
+        <p id="password-error" class="error-message hidden">Incorrect passcode. Try again.</p>
+        <button id="password-cancel" class="btn-link">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notebook UI (hidden until authenticated) -->
+  <div id="notebook" class="hidden">
+    <div class="notebook-header">
+      <div class="container">
+        <h1 class="notebook-title">Journal</h1>
+        <div class="notebook-actions">
+          <button id="new-note-btn" class="btn btn-primary">+ New Note</button>
+          <button id="logout-btn" class="btn btn-secondary">Lock Journal</button>
+        </div>
+      </div>
+    </div>
+    <div class="notebook-body">
+      <aside class="note-list">
+        <div class="note-list-header">
+          <h3>Notes</h3>
+        </div>
+        <div id="notes-container">
+          <p class="empty-state">No notes yet. Create your first one.</p>
+        </div>
+      </aside>
+      <main class="note-editor">
+        <div id="editor-empty" class="editor-empty">
+          <p>Select a note or create a new one</p>
+        </div>
+        <div id="editor-area" class="hidden">
+          <input type="text" id="note-title" placeholder="Note title..." class="editor-title">
+          <textarea id="note-content" placeholder="Write something..." class="editor-content"></textarea>
+          <div class="editor-actions">
+            <span id="note-saved" class="save-indicator hidden">Saved</span>
+            <button id="delete-note-btn" class="btn btn-danger">Delete</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

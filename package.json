@@ -1,0 +1,14 @@
+{
+  "name": "hidden-notebook",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  },
+  "scripts": {
+    "dev": "wrangler pages dev public --kv=NOTEBOOK_KV",
+    "deploy": "wrangler pages deploy public",
+    "secret": "wrangler pages secret put NOTEBOOK_PASSWORD",
+    "kv:create": "wrangler kv:namespace create NOTEBOOK_KV"
+  }
+}

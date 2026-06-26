@@ -1,0 +1,5 @@
+name = "hidden-notebook"
+compatibility_date = "2024-12-18"
+
+# KV is bound via Cloudflare Dashboard > Pages > Functions > KV bindings
+# For local dev, use: wrangler pages dev public --kv=NOTEBOOK_KV
