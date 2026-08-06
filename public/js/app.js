@@ -309,5 +309,23 @@
 
   if (token) {
     openNotebook();
+  } else {
+    const urlKey = new URLSearchParams(window.location.search).get('key');
+    if (urlKey) {
+      fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: urlKey })
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data.token) return;
+          token = data.token;
+          sessionStorage.setItem('notebook_token', token);
+          history.replaceState({}, '', window.location.pathname);
+          openNotebook();
+        })
+        .catch(function () {});
+    }
   }
 })();
